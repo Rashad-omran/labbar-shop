@@ -1,13 +1,12 @@
-// المتغيرات العامة
+
 let allProducts = [];
 let cart = [];
 let selectedCategories = [];
 
-// تعريف أيقونات النجوم كمتغيرات نصية (طريقة شائعة للمبتدئين لتفادي تعقيد الكود)
-// نجمة ممتلئة (صفراء)
+   
 const fullStar = `<svg class="w-4 h-4 text-yellow-400 fill-current inline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>`;
 
-// نجمة فارغة (رمادية)
+
 const emptyStar = `<svg class="w-4 h-4 text-gray-300 fill-current inline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>`;
 
 
@@ -51,17 +50,17 @@ async function getData() {
     });
 }
 
-// دالة مساعدة بسيطة لرسم النجوم (عشان لا نكرر الكود)
+
 function getStarsHTML(rate) {
     let html = '';
     const roundedRate = Math.round(rate);
 
-    // تكرار 5 مرات (عدد النجوم الكلي)
+
     for (let i = 1; i <= 5; i++) {
         if (i <= roundedRate) {
-            html += fullStar; // أضف نجمة صفراء
+            html += fullStar;   
         } else {
-            html += emptyStar; // أضف نجمة رمادية
+            html += emptyStar; 
         }
     }
     return html;
@@ -77,7 +76,7 @@ function showProducts(products) {
     document.getElementById('no-results').classList.add('hidden');
 
     products.forEach(product => {
-        // استدعاء دالة النجوم البسيطة
+        
         const starsHTML = getStarsHTML(product.rating.rate);
 
         grid.innerHTML += `
@@ -87,7 +86,7 @@ function showProducts(products) {
                         <img src="${product.image}" class="h-full object-contain hover:scale-105 transition">
                     </figure>
                     <h2 class="font-bold text-sm mt-4 mb-2 line-clamp-2">${product.title}</h2>
-                    <!-- هنا نضع كود النجوم -->
+ 
                     <div class="flex items-center gap-1 mb-2">
                         ${starsHTML} 
                         <span class="text-xs text-gray-400">(${product.rating.count})</span>
@@ -202,10 +201,10 @@ function openModal(id) {
     document.getElementById('modal-price').innerText = '$' + product.price;
     document.getElementById('modal-category').innerText = product.category;
 
-    // إضافة النجوم داخل المودال أيضاً
+    
     const starsContainer = document.getElementById('modal-rating');
     if (starsContainer) {
-        // نستخدم نفس الدالة المساعدة
+        
         starsContainer.innerHTML = `
             <div class="flex items-center gap-1">
                 ${getStarsHTML(product.rating.rate)}
